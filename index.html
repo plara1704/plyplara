@@ -1,0 +1,59 @@
+# plyplara
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinkjulieland Payment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* รวมโค้ดตกแต่งทั้งหมดไว้ที่นี่ที่เดียว */
+        body { font-family: 'Prompt', sans-serif; background: #fff9fb; min-height: 100vh; margin: 0; }
+        .hidden { display: none !important; }
+        /* ใส่ CSS ตกแต่งหน้าชมพูที่คุณปลาร้าชอบตรงนี้ */
+        .pink-bg { background: linear-gradient(135deg, #fff9fb 0%, #fcecf2 100%); }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .floating { animation: float 3s ease-in-out infinite; }
+    </style>
+</head>
+<body class="pink-bg">
+
+    <div id="ticket-page" class="flex justify-center items-center min-h-screen">
+        <div class="bg-blue-400 p-8 rounded-3xl shadow-xl text-center text-white relative overflow-hidden" style="max-width: 350px;">
+            <div class="relative z-10">
+                <div class="w-20 h-20 bg-white rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden border-2 border-yellow-200">
+                    <img src="logo1.png" alt="Shop Logo" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/150?text=No+Image'">
+                </div>
+                <h2 class="font-bold text-2xl uppercase">Boarding Pass</h2>
+                <p class="text-sm opacity-90 mb-6">PINKJULIELAND | WEB DESIGN</p>
+                <button onclick="showPayment()" class="bg-white text-blue-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto hover:scale-110 transition shadow-lg">
+                    <span class="text-2xl">▶</span>
+                </button>
+                <p class="mt-4 text-xs">กดปุ่มเพื่อเข้าสู่ร้านจ้า</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="payment-page" class="hidden flex justify-center py-10 px-4">
+        <div class="w-full max-w-md bg-white rounded-[2rem] shadow-2xl overflow-hidden relative border-4 border-pink-100">
+             <img src="https://img5.pic.in.th/file/secure-sv1/pink-header.png" class="w-full" alt="Payment Header">
+             <div class="p-6 text-center">
+                 <h3 class="text-pink-500 font-bold mb-4">เลือกช่องทางชำระเงิน</h3>
+                 <div class="space-y-4">
+                     <div class="bg-orange-100 p-4 rounded-2xl">KBank: 2221396513</div>
+                     <div class="bg-pink-100 p-4 rounded-2xl">TrueMoney: 0943947154</div>
+                 </div>
+             </div>
+        </div>
+    </div>
+
+    <script>
+        function showPayment() {
+            document.getElementById('ticket-page').classList.add('hidden');
+            document.getElementById('payment-page').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
